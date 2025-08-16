@@ -1,0 +1,225 @@
+/* Psyno App - Main Stylesheet */
+
+/* --- Variables --- */
+:root {
+    --primary-color: #007AFF; /* iOS Blue */
+    --secondary-color: #F2F2F7; /* iOS Light Gray */
+    --text-color: #1D1D1F; /* iOS Dark Gray */
+    --background-color: #FFFFFF; /* White */
+    --calm-green: #34C759;
+    --calm-blue: #5AC8FA;
+    --calm-purple: #AF52DE;
+    --light-gray: #E5E5EA;
+    --border-radius: 12px;
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* --- Global Styles --- */
+body {
+    font-family: var(--font-family);
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: var(--background-color);
+    width: 100%;
+    max-width: 428px; /* iPhone 13 Pro Max width */
+    height: 100vh;
+    max-height: 926px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Header --- */
+.app-header {
+    padding: 15px 20px;
+    background-color: var(--background-color);
+    border-bottom: 1px solid var(--light-gray);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.app-header .logo {
+    height: 40px;
+}
+
+.app-header .profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* --- Main Content --- */
+.main-content {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+/* --- Forms --- */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--light-gray);
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* --- Bottom Navigation --- */
+.bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    border-top: 1px solid var(--light-gray);
+    background-color: var(--background-color);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.nav-item.active {
+    color: var(--primary-color);
+}
+
+.nav-item i { /* For icons, if we use an icon font */
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+/* --- Dashboard Specific Styles --- */
+.welcome-banner {
+    padding: 20px;
+    background: linear-gradient(135deg, var(--calm-blue), var(--calm-green));
+    color: white;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+}
+
+.welcome-banner h3 {
+    margin: 0 0 5px 0;
+}
+
+.mood-tracker-card, .uplifting-quote-card, .action-card {
+    background-color: var(--background-color);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+    border: 1px solid var(--light-gray);
+}
+
+.mood-icons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 15px;
+}
+
+.mood-icon {
+    font-size: 36px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.mood-icon:hover {
+    transform: scale(1.2);
+}
+
+.uplifting-quote-card {
+    background-color: var(--calm-purple);
+    color: white;
+    text-align: center;
+}
+
+.uplifting-quote-card p {
+    font-size: 16px;
+    margin: 0;
+}
+
+.uplifting-quote-card small {
+    display: block;
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.action-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--text-color);
+    text-align: center;
+    padding: 25px 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.07);
+}
+
+.action-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
